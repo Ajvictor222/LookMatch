@@ -1,5 +1,6 @@
 'use client'
 import {useState} from 'react'
+import Account from './Account'
 import {styles, palettes, type Shape} from '../lib/style'
 import {analyze} from '../lib/analyze'
 
@@ -24,6 +25,9 @@ export default function Home(){
     <header className="flex items-center justify-between border-b py-6">
       <strong className="text-2xl tracking-tight">✳ LookMatch</strong><small>PRIVATE STYLE GUIDE</small>
     </header>
+    <Account shape={shape} occasion={occasion} restore={(value,palette)=>{
+      select(value);setOccasion(palette);status('')
+    }}/>
     <div className="grid gap-10 pt-12 md:grid-cols-2 md:pt-24">
       <section>
         <h1>Find your<br/><em>signature look.</em></h1>
