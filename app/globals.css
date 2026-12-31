@@ -1,0 +1,12 @@
+@import "tailwindcss";
+body {background:#faf7f0;color:#243a31;font-family:Arial,sans-serif}
+h1,h2 {font:clamp(3rem,6vw,5rem)/1 Georgia,serif;letter-spacing:-.055em}
+em {color:#a0442b}
+p {margin:1rem 0 1.5rem;line-height:1.55}
+article {background:#183d34;color:#faf7f0;align-self:start}
+article small,h3 {color:#d7ea9c;letter-spacing:.08em}
+h2 {margin:1.5rem 0 2rem}
+label,h3 {font-weight:600}
+select,input {display:block;width:100%;margin:.5rem 0 1rem;padding:.85rem;border:1px solid #839688;border-radius:12px;font-weight:400}
+input::file-selector-button,button {background:#d7ea9c;color:#183d34;border-radius:2rem;padding:.65rem 1rem;margin-right:.6rem;cursor:pointer}
+small {display:block;line-height:1.5}
