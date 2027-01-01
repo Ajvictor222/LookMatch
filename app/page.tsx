@@ -21,17 +21,35 @@ export default function Home(){
         ? e.message : 'Unable to run the model. Check your connection or pick a shape below.')
     } finally { setBusy(false) }
   }
-  return <main className="mx-auto max-w-5xl px-6 pb-16">
-    <header className="flex items-center justify-between border-b py-6">
-      <strong className="text-2xl tracking-tight">✳ LookMatch</strong><small>PRIVATE STYLE GUIDE</small>
-    </header>
-    <Account shape={shape} occasion={occasion} restore={(value,palette)=>{
+
+  const [dark,setDark]=useState(false)
+  return <main className={dark?'night':''}>
+    <div className="strip">Free style guide &nbsp; · &nbsp; Your selfie stays on your device</div>
+    <header><div className="wrap bar">
+      <a className="logo" href="#">LookMatch<span>.</span></a>
+      <nav><a href="#analysis">Face shape</a><a href="#hair">Hairstyles</a><a href="#frames">Eyewear</a><a href="#colors">Colors</a></nav>
+      <button className="theme" aria-label="Dark mode" aria-pressed={dark} onClick={()=>setDark(!dark)}>{dark?'☀':'☾'}</button>
+      <Account shape={shape} occasion={occasion} restore={(value,palette)=>{
       select(value);setOccasion(palette);status('')
     }}/>
-    <div className="grid gap-10 pt-12 md:grid-cols-2 md:pt-24">
+    </div></header>
+    <div className="wrap hero">
       <section>
-        <h1>Find your<br/><em>signature look.</em></h1>
-        <p>Start with a selfie or pick your face shape. Explore haircuts, frames and colors for your plans.</p>
+        <small>Your personal style guide</small>
+        <h1>Discover what<br/>looks good <em>on you.</em></h1>
+        <p>Find hairstyles and glasses that suit your face shape, then choose a color palette for your plans.</p>
+        <div className="tags"><span>Face shape</span><span>Hair &amp; eyewear</span><span>Outfit colors</span></div>
+        <div className="actions"><a className="cta" href="#analysis">Analyze my face</a><a className="cta outline" href="#guide">Explore styles</a></div>
+      </section>
+      <div className="photos">
+        <a href="#hair"><img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=800" alt="Hairstyle inspiration"/><span>Hairstyles ↗</span></a>
+        <a href="#frames"><img src="https://images.unsplash.com/photo-1574258495973-f010dfbb5371?w=600" alt="Tortoiseshell frames"/><span>Eyewear ↗</span></a>
+        <a href="#colors" className="swatches">{palettes[occasion].map(c=><i key={c} style={{background:c}}/>)}<span>Colors ↗</span></a>
+      </div>
+    </div>
+    <div className="wrap studio" id="analysis">
+      <section><small>Face shape finder</small><h2>Find your shape</h2>
+        <p>Use a front-facing selfie with your hair back, or choose a shape below.</p>
         <fieldset disabled={busy}>
           <label>Choose a front-facing selfie
             <input type="file" accept="image/jpeg,image/png,image/webp" onChange={e=>{
@@ -40,7 +58,7 @@ export default function Home(){
               if(file) void check(file)
             }}/>
           </label>
-          <small>JPEG, PNG or WebP · 8 MB max. The model downloads from jsDelivr and Google. Your photo stays on this device.</small>
+          <small className="hint">JPEG, PNG or WebP · 8 MB max. The model downloads from jsDelivr and Google. Your photo stays on this device.</small>
           <p role="status">{message}</p>
           <label>Face shape
             <select value={shape??''} onChange={e=>{select(e.target.value as Shape || undefined);status('')}}>
@@ -55,12 +73,12 @@ export default function Home(){
           </label>
         </fieldset>
       </section>
-      <article aria-live="polite" className="rounded-3xl p-8 md:p-12">
+      <article aria-live="polite" id="guide">
         <small>{shape?'YOUR STYLE GUIDE':'SAMPLE GUIDE'}</small>
         <h2>{shape??'Oval'}</h2>
-        <h3>Hair</h3><p>{styles[shape??'Oval'][0]}</p>
-        <h3>Eyewear</h3><p>{styles[shape??'Oval'][1]}</p>
-        <h3>{occasion} palette</h3>
+        <h3 id="hair">Hair</h3><p>{styles[shape??'Oval'][0]}</p>
+        <h3 id="frames">Eyewear</h3><p>{styles[shape??'Oval'][1]}</p>
+        <h3 id="colors">{occasion} palette</h3>
         <div className="flex gap-2 my-4">{palettes[occasion].map(c=>
           <div className="flex-1" key={c}><div className="h-16 rounded-lg" style={{background:c}}/>
           <span className="text-xs">{c.replace(/([a-z])([A-Z])/g,'$1 $2')}</span></div>)}</div>

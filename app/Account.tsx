@@ -27,9 +27,9 @@ export default function Account(props:Props){
     return ()=>data.subscription.unsubscribe()
   },[])
   const recovery=mode==='Set new password'
-  return <section className="mt-5 rounded-2xl border border-[#cad1c5] p-4">
+  return <section className="account">
     <div className="flex flex-wrap gap-3 items-center justify-between">
-      <button aria-expanded={open} onClick={()=>toggle(!open)}>{open?'Close':user?'My dashboard':'Sign in / Register'}</button>
+      <button aria-expanded={open} onClick={()=>toggle(!open)}>{open?'Close':user?'My dashboard':'Sign in'}</button>
       <small>{user?'My LookMatch':'Use the guide for free. Sign in to save your looks.'}</small>
     </div>
     {open && (user&&!recovery ? <Dashboard key={user.id} user={user} {...props}/> :
